@@ -1,0 +1,92 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Typography */
+    --font-sans:    Inter, system-ui, sans-serif;
+    --font-display: 'Playfair Display', Georgia, serif;
+    --font-mono:    'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+    /* Motion */
+    --motion-duration: 200ms;
+    --motion-easing:   cubic-bezier(0.2, 0.8, 0.2, 1);
+
+    /* Accent (rose) glow + ring */
+    --accent-glow:  rgb(244 63 94 / 0.35);
+    --accent-ring:  rgb(244 63 94 / 0.40);
+    --accent-pulse: rgb(244 63 94 / 0.40);
+    --accent-from:  #e11d48;
+    --accent-to:    #be123c;
+
+    /* Hero mesh */
+    --mesh-1: rgb(244 63 94 / 0.25);
+    --mesh-2: rgb(168 85 247 / 0.18);
+    --border-subtle: rgb(0 0 0 / 0.06);
+  }
+
+  .dark {
+    --accent-glow:  rgb(251 113 133 / 0.45);
+    --mesh-1:       rgb(251 113 133 / 0.18);
+    --mesh-2:       rgb(168 85 247 / 0.14);
+    --border-subtle: rgb(255 255 255 / 0.05);
+  }
+
+  html {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-stone-50 text-stone-900 dark:bg-stone-950 dark:text-stone-100;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+    }
+  }
+
+  ::selection {
+    background-color: rgb(244 63 94 / 0.25);
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-stone-100 dark:bg-stone-900;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-stone-300 dark:bg-stone-700 rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-stone-400 dark:bg-stone-600;
+  }
+
+  /* Focus-ring utility — applied to every interactive element */
+  .focus-ring {
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500/40 focus-visible:ring-offset-2 focus-visible:ring-offset-stone-50;
+  }
+}
+
+@layer components {
+  .surface-glass {
+    @apply bg-white/70 dark:bg-stone-950/70 backdrop-blur-glass border-b border-stone-200/80 dark:border-white/5;
+  }
+  .skeleton {
+    @apply relative overflow-hidden rounded-md bg-stone-200/60 dark:bg-stone-800/60;
+  }
+  .skeleton::after {
+    content: '';
+    @apply absolute inset-0 bg-shimmer animate-shimmer;
+    background-size: 200% 100%;
+  }
+}

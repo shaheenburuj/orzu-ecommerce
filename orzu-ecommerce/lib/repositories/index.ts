@@ -1,0 +1,12 @@
+export { UserRepository } from './UserRepository';
+export { CategoryRepository } from './CategoryRepository';
+export { ProductRepository } from './ProductRepository';
+export { OrderRepository } from './OrderRepository';
+export { AddressRepository } from './AddressRepository';
+export { CartRepository } from './CartRepository';
+export { WishlistRepository } from './WishlistRepository';
+export { ReturnRepository } from './ReturnRepository';
+export { CourierRepository } from './CourierRepository';
+export { DealRepository } from './DealRepository';
+export { NewsletterRepository } from './NewsletterRepository';
+export { PageVisitRepository } from './PageVisitRepository';
